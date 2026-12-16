@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discrete Probability Distributions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-tag">AIML Lab</span>
+        <h1>Discrete Probability Distributions</h1>
+      </div>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-link active" data-route="home">Home</button>
+        <button type="button" class="nav-link" data-route="binomial">Binomial</button>
+        <button type="button" class="nav-link" data-route="poisson">Poisson</button>
+        <button type="button" class="nav-link" data-route="geometric">Geometric</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Home View -->
+    <section id="view-home" class="view active" aria-labelledby="home-heading">
+      <div class="card hero-card">
+        <h2 id="home-heading">Discrete Probability Distributions</h2>
+        <p class="lead">
+          An interactive educational laboratory for exploring discrete probability distributions
+          used in Artificial Intelligence and Machine Learning.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card module-card">
+          <div class="module-header">
+            <h3>1. Binomial Distribution</h3>
+            <span class="badge badge-ready">Available</span>
+          </div>
+          <p>
+            Models the number of successes in <em>n</em> independent Bernoulli trials,
+            each with success probability <em>p</em>.
+          </p>
+          <button type="button" class="btn btn-primary" data-route="binomial">
+            Open Binomial Module
+          </button>
+        </article>
+
+        <article class="card module-card">
+          <div class="module-header">
+            <h3>2. Poisson Distribution</h3>
+            <span class="badge badge-pending">Coming Soon</span>
+          </div>
+          <p>
+            Models the number of events occurring within a fixed interval of time or space
+            at a constant average rate <em>&lambda;</em>.
+          </p>
+          <button type="button" class="btn btn-secondary" data-route="poisson">
+            View Placeholder
+          </button>
+        </article>
+
+        <article class="card module-card">
+          <div class="module-header">
+            <h3>3. Geometric Distribution</h3>
+            <span class="badge badge-pending">Coming Soon</span>
+          </div>
+          <p>
+            Models the number of Bernoulli trials needed to get the first success
+            with success probability <em>p</em>.
+          </p>
+          <button type="button" class="btn btn-secondary" data-route="geometric">
+            View Placeholder
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Binomial View -->
+    <section id="view-binomial" class="view" aria-labelledby="binomial-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="binomial-heading">Binomial Distribution</h2>
+          <p class="subtitle">
+            X ~ Binomial(n, p) &mdash; Probability Mass Function:
+            <code>P(X = k) = C(n, k) &middot; p^k &middot; (1 - p)^(n - k)</code>
+          </p>
+        </div>
+      </div>
+
+      <div class="binomial-layout">
+        <aside class="card controls-card">
+          <h3>Parameters</h3>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="binom-n">Number of trials (<em>n</em>)</label>
+              <input type="number" id="binom-n-num" min="1" max="100" step="1" value="10" aria-label="Number of trials n">
+            </div>
+            <input type="range" id="binom-n" min="1" max="100" step="1" value="10">
+            <small class="hint">Integer from 1 to 100</small>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="binom-p">Success probability (<em>p</em>)</label>
+              <input type="number" id="binom-p-num" min="0" max="1" step="0.01" value="0.50" aria-label="Success probability p">
+            </div>
+            <input type="range" id="binom-p" min="0" max="1" step="0.01" value="0.5">
+            <small class="hint">Value between 0 and 1</small>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="binom-k">Target successes (<em>k</em>)</label>
+              <input type="number" id="binom-k-num" min="0" max="10" step="1" value="5" aria-label="Target successes k">
+            </div>
+            <input type="range" id="binom-k" min="0" max="10" step="1" value="5">
+            <small class="hint">Integer from 0 to <em>n</em> (or click a bar)</small>
+          </div>
+
+          <div class="stats-divider"></div>
+
+          <h3>Summary Statistics</h3>
+          <dl class="stats-list">
+            <div class="stat-item">
+              <dt>Mean (&mu; = np)</dt>
+              <dd id="stat-mean" class="mono">5.0000</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Variance (&sigma;&sup2; = np(1&minus;p))</dt>
+              <dd id="stat-var" class="mono">2.5000</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Std. Dev. (&sigma;)</dt>
+              <dd id="stat-std" class="mono">1.5811</dd>
+            </div>
+          </dl>
+
+          <div class="stats-divider"></div>
+
+          <h3>Probabilities at k = <span id="selected-k-label">5</span></h3>
+          <dl class="stats-list">
+            <div class="stat-item">
+              <dt>P(X = k)</dt>
+              <dd id="prob-eq" class="mono highlight-val">0.2461</dd>
+            </div>
+            <div class="stat-item">
+              <dt>P(X &le; k)</dt>
+              <dd id="prob-le" class="mono">0.6230</dd>
+            </div>
+            <div class="stat-item">
+              <dt>P(X &ge; k)</dt>
+              <dd id="prob-ge" class="mono">0.6230</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <div class="card chart-card">
+          <div class="chart-header">
+            <h3>Probability Mass Function (PMF)</h3>
+            <span id="chart-hover-info" class="chart-readout mono">k = 5, P(X = 5) = 0.246094</span>
+          </div>
+          <div class="chart-wrapper">
+            <svg id="binomial-chart" viewBox="0 0 720 400" role="img" aria-label="Binomial Distribution PMF Bar Chart"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Poisson Placeholder View -->
+    <section id="view-poisson" class="view" aria-labelledby="poisson-heading" hidden>
+      <div class="card placeholder-card">
+        <span class="badge badge-pending">Coming Soon</span>
+        <h2 id="poisson-heading">Poisson Distribution</h2>
+        <p>
+          This module is planned for a future lab exercise. Please use the
+          <strong>Binomial</strong> module for now.
+        </p>
+        <button type="button" class="btn btn-primary" data-route="binomial">
+          Go to Binomial Distribution
+        </button>
+      </div>
+    </section>
+
+    <!-- Geometric Placeholder View -->
+    <section id="view-geometric" class="view" aria-labelledby="geometric-heading" hidden>
+      <div class="card placeholder-card">
+        <span class="badge badge-pending">Coming Soon</span>
+        <h2 id="geometric-heading">Geometric Distribution</h2>
+        <p>
+          This module is planned for a future lab exercise. Please use the
+          <strong>Binomial</strong> module for now.
+        </p>
+        <button type="button" class="btn btn-primary" data-route="binomial">
+          Go to Binomial Distribution
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
