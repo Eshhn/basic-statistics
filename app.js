@@ -85,6 +85,8 @@
   const statMean = document.getElementById("stat-mean");
   const statVar = document.getElementById("stat-var");
   const statStd = document.getElementById("stat-std");
+  const statMoment2 = document.getElementById("stat-moment2");
+  const statSkew = document.getElementById("stat-skew");
   const selectedKLabel = document.getElementById("selected-k-label");
   const probEq = document.getElementById("prob-eq");
   const probLe = document.getElementById("prob-le");
@@ -158,6 +160,11 @@
     kInput.value = state.k;
   }
 
+  function formatStat(value) {
+    if (!Number.isFinite(value)) return "Undefined";
+    return String(Number(value.toFixed(4)));
+  }
+
   function renderBinomial() {
     syncInputs();
 
@@ -168,10 +175,14 @@
     const mean = n * p;
     const variance = n * p * (1 - p);
     const stdDev = Math.sqrt(variance);
+    const secondMoment = variance + mean * mean;
+    const skewness = stdDev === 0 ? NaN : (1 - 2 * p) / stdDev;
 
-    statMean.textContent = mean.toFixed(4);
-    statVar.textContent = variance.toFixed(4);
-    statStd.textContent = stdDev.toFixed(4);
+    statMean.textContent = formatStat(mean);
+    statVar.textContent = formatStat(variance);
+    statStd.textContent = formatStat(stdDev);
+    statMoment2.textContent = formatStat(secondMoment);
+    statSkew.textContent = formatStat(skewness);
 
     // Probabilities at k
     let pLe = 0;

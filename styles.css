@@ -360,6 +360,43 @@ input[type="range"] {
   color: var(--primary);
 }
 
+/* Binomial Main & Stat Cards */
+.binomial-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.stat-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.85rem;
+}
+
+.stat-card {
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-card-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.stat-card-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.stat-card-formula {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
 /* Chart */
 .chart-card {
   display: flex;

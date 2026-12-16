@@ -131,48 +131,60 @@
 
           <div class="stats-divider"></div>
 
-          <h3>Summary Statistics</h3>
-          <dl class="stats-list">
-            <div class="stat-item">
-              <dt>Mean (&mu; = np)</dt>
-              <dd id="stat-mean" class="mono">5.0000</dd>
-            </div>
-            <div class="stat-item">
-              <dt>Variance (&sigma;&sup2; = np(1&minus;p))</dt>
-              <dd id="stat-var" class="mono">2.5000</dd>
-            </div>
-            <div class="stat-item">
-              <dt>Std. Dev. (&sigma;)</dt>
-              <dd id="stat-std" class="mono">1.5811</dd>
-            </div>
-          </dl>
-
-          <div class="stats-divider"></div>
-
-          <h3>Probabilities at k = <span id="selected-k-label">5</span></h3>
+          <h3>Probabilities at k = <span id="selected-k-label">7</span></h3>
           <dl class="stats-list">
             <div class="stat-item">
               <dt>P(X = k)</dt>
-              <dd id="prob-eq" class="mono highlight-val">0.2461</dd>
+              <dd id="prob-eq" class="mono highlight-val">0.1844</dd>
             </div>
             <div class="stat-item">
               <dt>P(X &le; k)</dt>
-              <dd id="prob-le" class="mono">0.6230</dd>
+              <dd id="prob-le" class="mono">0.6010</dd>
             </div>
             <div class="stat-item">
               <dt>P(X &ge; k)</dt>
-              <dd id="prob-ge" class="mono">0.6230</dd>
+              <dd id="prob-ge" class="mono">0.5834</dd>
             </div>
           </dl>
         </aside>
 
-        <div class="card chart-card">
-          <div class="chart-header">
-            <h3>Probability Mass Function (PMF)</h3>
-            <span id="chart-hover-info" class="chart-readout mono">k = 5, P(X = 5) = 0.246094</span>
+        <div class="binomial-main">
+          <div class="stat-cards-grid" aria-label="Binomial distribution statistics">
+            <div class="card stat-card">
+              <span class="stat-card-label">Mean</span>
+              <strong id="stat-mean" class="stat-card-value mono">7</strong>
+              <span class="stat-card-formula">np</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Variance</span>
+              <strong id="stat-var" class="stat-card-value mono">4.55</strong>
+              <span class="stat-card-formula">np(1 &minus; p)</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Std. Deviation</span>
+              <strong id="stat-std" class="stat-card-value mono">2.1331</strong>
+              <span class="stat-card-formula">&radic;(np(1 &minus; p))</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Second Moment E[X&sup2;]</span>
+              <strong id="stat-moment2" class="stat-card-value mono">53.55</strong>
+              <span class="stat-card-formula">Variance + Mean&sup2;</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Skewness</span>
+              <strong id="stat-skew" class="stat-card-value mono">0.1406</strong>
+              <span class="stat-card-formula">(1 &minus; 2p) / &radic;(np(1 &minus; p))</span>
+            </div>
           </div>
-          <div class="chart-wrapper">
-            <svg id="binomial-chart" viewBox="0 0 720 400" role="img" aria-label="Binomial Distribution PMF Bar Chart"></svg>
+
+          <div class="card chart-card">
+            <div class="chart-header">
+              <h3>Probability Mass Function (PMF)</h3>
+              <span id="chart-hover-info" class="chart-readout mono">k = 7, P(X = 7) = 0.184401</span>
+            </div>
+            <div class="chart-wrapper">
+              <svg id="binomial-chart" viewBox="0 0 720 400" role="img" aria-label="Binomial Distribution PMF Bar Chart"></svg>
+            </div>
           </div>
         </div>
       </div>
