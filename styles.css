@@ -298,6 +298,32 @@ input[type="range"] {
   margin-top: 0.15rem;
 }
 
+.selected-params {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.85rem;
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  padding: 0.5rem 0.75rem;
+  border-radius: 7px;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
+
+.error-msg {
+  display: block;
+  color: #dc2626;
+  font-size: 0.78rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+.control-label-row input[type="number"].input-invalid {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
 .stats-divider {
   border-top: 1px solid var(--border);
   margin: 1.1rem 0;

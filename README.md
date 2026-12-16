@@ -5,7 +5,8 @@ An interactive educational web application for an undergraduate AIML laboratory 
 ## Modules
 
 1. **Binomial Distribution** *(Implemented)*
-   - Interactive parameters for number of trials ($n \in [1, 100]$), success probability ($p \in [0, 1]$), and target successes ($k \in [0, n]$)
+   - Interactive parameters for number of trials ($n \in [1, 100]$, default `20`) and probability of success ($p \in [0, 1]$, default `0.35`), with live input validation and selected-value display
+   - Target successes ($k \in [0, n]$) selector
    - Summary statistics: mean ($\mu = np$), variance ($\sigma^2 = np(1-p)$), and standard deviation ($\sigma$)
    - Exact and cumulative probabilities: $P(X = k)$, $P(X \le k)$, and $P(X \ge k)$
    - Interactive SVG Probability Mass Function (PMF) bar chart

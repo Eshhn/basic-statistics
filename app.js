@@ -3,9 +3,9 @@
 
   const state = {
     route: "home",
-    n: 10,
-    p: 0.5,
-    k: 5,
+    n: 20,
+    p: 0.35,
+    k: 7,
   };
 
   // --- Navigation ---
@@ -71,10 +71,14 @@
   }
 
   // --- DOM Elements for Binomial ---
+  const displayN = document.getElementById("display-n");
+  const displayP = document.getElementById("display-p");
   const nSlider = document.getElementById("binom-n");
   const nInput = document.getElementById("binom-n-num");
+  const nError = document.getElementById("binom-n-error");
   const pSlider = document.getElementById("binom-p");
   const pInput = document.getElementById("binom-p-num");
+  const pError = document.getElementById("binom-p-error");
   const kSlider = document.getElementById("binom-k");
   const kInput = document.getElementById("binom-k-num");
 
@@ -92,12 +96,60 @@
     return Math.min(Math.max(val, min), max);
   }
 
+  function setFieldError(inputEl, errorEl, message) {
+    if (message) {
+      inputEl.classList.add("input-invalid");
+      errorEl.textContent = message;
+      errorEl.hidden = false;
+    } else {
+      inputEl.classList.remove("input-invalid");
+      errorEl.textContent = "";
+      errorEl.hidden = true;
+    }
+  }
+
+  function validateN(raw) {
+    const trimmed = String(raw).trim();
+    if (!trimmed) {
+      return { valid: false, error: "Please enter a positive integer for n." };
+    }
+    const num = Number(trimmed);
+    if (!Number.isInteger(num) || num < 1) {
+      return { valid: false, error: "n must be a positive integer (≥ 1)." };
+    }
+    if (num > 100) {
+      return { valid: false, error: "n must be at most 100." };
+    }
+    return { valid: true, value: num };
+  }
+
+  function validateP(raw) {
+    const trimmed = String(raw).trim();
+    if (!trimmed) {
+      return { valid: false, error: "Please enter a probability between 0 and 1." };
+    }
+    const num = Number(trimmed);
+    if (Number.isNaN(num) || num < 0 || num > 1) {
+      return { valid: false, error: "p must be between 0 and 1." };
+    }
+    return { valid: true, value: num };
+  }
+
   function syncInputs() {
+    displayN.textContent = state.n;
+    displayP.textContent = state.p.toFixed(2);
+
     nSlider.value = state.n;
-    nInput.value = state.n;
+    if (document.activeElement !== nInput) {
+      nInput.value = state.n;
+    }
+    setFieldError(nInput, nError, "");
 
     pSlider.value = state.p;
-    pInput.value = state.p.toFixed(2);
+    if (document.activeElement !== pInput) {
+      pInput.value = state.p.toFixed(2);
+    }
+    setFieldError(pInput, pError, "");
 
     kSlider.max = state.n;
     kInput.max = state.n;
@@ -296,24 +348,53 @@
 
   // --- Event Listeners ---
   nSlider.addEventListener("input", () => {
-    state.n = clamp(parseInt(nSlider.value, 10) || 1, 1, 100);
+    const result = validateN(nSlider.value);
+    if (result.valid) {
+      state.n = result.value;
+      renderBinomial();
+    }
+  });
+
+  nInput.addEventListener("input", () => {
+    const result = validateN(nInput.value);
+    if (!result.valid) {
+      setFieldError(nInput, nError, result.error);
+      return;
+    }
+    state.n = result.value;
     renderBinomial();
   });
 
-  nInput.addEventListener("change", () => {
-    state.n = clamp(parseInt(nInput.value, 10) || 1, 1, 100);
-    renderBinomial();
+  nInput.addEventListener("blur", () => {
+    const result = validateN(nInput.value);
+    if (!result.valid) {
+      syncInputs();
+    }
   });
 
   pSlider.addEventListener("input", () => {
-    state.p = clamp(parseFloat(pSlider.value) || 0, 0, 1);
+    const result = validateP(pSlider.value);
+    if (result.valid) {
+      state.p = result.value;
+      renderBinomial();
+    }
+  });
+
+  pInput.addEventListener("input", () => {
+    const result = validateP(pInput.value);
+    if (!result.valid) {
+      setFieldError(pInput, pError, result.error);
+      return;
+    }
+    state.p = result.value;
     renderBinomial();
   });
 
-  pInput.addEventListener("change", () => {
-    const parsed = parseFloat(pInput.value);
-    state.p = Number.isNaN(parsed) ? 0.5 : clamp(parsed, 0, 1);
-    renderBinomial();
+  pInput.addEventListener("blur", () => {
+    const result = validateP(pInput.value);
+    if (!result.valid) {
+      syncInputs();
+    }
   });
 
   kSlider.addEventListener("input", () => {

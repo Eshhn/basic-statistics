@@ -94,30 +94,38 @@
         <aside class="card controls-card">
           <h3>Parameters</h3>
 
-          <div class="control-group">
-            <div class="control-label-row">
-              <label for="binom-n">Number of trials (<em>n</em>)</label>
-              <input type="number" id="binom-n-num" min="1" max="100" step="1" value="10" aria-label="Number of trials n">
-            </div>
-            <input type="range" id="binom-n" min="1" max="100" step="1" value="10">
-            <small class="hint">Integer from 1 to 100</small>
+          <div class="selected-params" aria-live="polite">
+            <span>Selected:</span>
+            <strong class="mono">n = <span id="display-n">20</span></strong>
+            <strong class="mono">p = <span id="display-p">0.35</span></strong>
           </div>
 
           <div class="control-group">
             <div class="control-label-row">
-              <label for="binom-p">Success probability (<em>p</em>)</label>
-              <input type="number" id="binom-p-num" min="0" max="1" step="0.01" value="0.50" aria-label="Success probability p">
+              <label for="binom-n">Number of trials (<em>n</em>)</label>
+              <input type="number" id="binom-n-num" min="1" max="100" step="1" value="20" aria-label="Number of trials n">
             </div>
-            <input type="range" id="binom-p" min="0" max="1" step="0.01" value="0.5">
+            <input type="range" id="binom-n" min="1" max="100" step="1" value="20">
+            <small class="hint">Positive integer (1 to 100)</small>
+            <small id="binom-n-error" class="error-msg" role="alert" hidden></small>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="binom-p">Probability of success (<em>p</em>)</label>
+              <input type="number" id="binom-p-num" min="0" max="1" step="0.01" value="0.35" aria-label="Probability of success p">
+            </div>
+            <input type="range" id="binom-p" min="0" max="1" step="0.01" value="0.35">
             <small class="hint">Value between 0 and 1</small>
+            <small id="binom-p-error" class="error-msg" role="alert" hidden></small>
           </div>
 
           <div class="control-group">
             <div class="control-label-row">
               <label for="binom-k">Target successes (<em>k</em>)</label>
-              <input type="number" id="binom-k-num" min="0" max="10" step="1" value="5" aria-label="Target successes k">
+              <input type="number" id="binom-k-num" min="0" max="20" step="1" value="7" aria-label="Target successes k">
             </div>
-            <input type="range" id="binom-k" min="0" max="10" step="1" value="5">
+            <input type="range" id="binom-k" min="0" max="20" step="1" value="7">
             <small class="hint">Integer from 0 to <em>n</em> (or click a bar)</small>
           </div>
 
