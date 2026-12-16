@@ -126,7 +126,8 @@
               <input type="number" id="binom-k-num" min="0" max="20" step="1" value="7" aria-label="Target successes k">
             </div>
             <input type="range" id="binom-k" min="0" max="20" step="1" value="7">
-            <small class="hint">Integer from 0 to <em>n</em> (or click a bar)</small>
+            <small class="hint">Integer from 0 to <em>n</em> (0 &le; k &le; n)</small>
+            <small id="binom-k-error" class="error-msg" role="alert" hidden></small>
           </div>
 
           <div class="stats-divider"></div>
@@ -175,6 +176,27 @@
               <strong id="stat-skew" class="stat-card-value mono">0.1406</strong>
               <span class="stat-card-formula">(1 &minus; 2p) / &radic;(np(1 &minus; p))</span>
             </div>
+          </div>
+
+          <div class="card pmf-calc-card" aria-live="polite">
+            <div class="pmf-calc-header">
+              <div>
+                <h3>PMF Calculator</h3>
+                <p class="pmf-formula">
+                  <code>P(X=k) = C(n,k) p^k (1-p)^(n-k)</code>
+                </p>
+              </div>
+              <div class="pmf-result-box">
+                <span class="pmf-result-label mono">P(X = <span id="pmf-k-label">7</span>)</span>
+                <strong id="pmf-result-val" class="pmf-result-val mono">0.184401</strong>
+              </div>
+            </div>
+            <p id="pmf-substituted" class="pmf-substituted mono">
+              P(X = 7) = C(20, 7) &middot; (0.35)^7 &middot; (0.65)^13
+            </p>
+            <p id="pmf-meaning" class="pmf-meaning">
+              This is the probability of getting exactly 7 successes in 20 independent trials when each trial has a 0.35 probability of success.
+            </p>
           </div>
 
           <div class="card chart-card">

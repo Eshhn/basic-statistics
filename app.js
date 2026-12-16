@@ -81,6 +81,7 @@
   const pError = document.getElementById("binom-p-error");
   const kSlider = document.getElementById("binom-k");
   const kInput = document.getElementById("binom-k-num");
+  const kError = document.getElementById("binom-k-error");
 
   const statMean = document.getElementById("stat-mean");
   const statVar = document.getElementById("stat-var");
@@ -91,6 +92,10 @@
   const probEq = document.getElementById("prob-eq");
   const probLe = document.getElementById("prob-le");
   const probGe = document.getElementById("prob-ge");
+  const pmfKLabel = document.getElementById("pmf-k-label");
+  const pmfResultVal = document.getElementById("pmf-result-val");
+  const pmfSubstituted = document.getElementById("pmf-substituted");
+  const pmfMeaning = document.getElementById("pmf-meaning");
   const chartHoverInfo = document.getElementById("chart-hover-info");
   const chartSvg = document.getElementById("binomial-chart");
 
@@ -137,6 +142,18 @@
     return { valid: true, value: num };
   }
 
+  function validateK(raw, n) {
+    const trimmed = String(raw).trim();
+    if (!trimmed) {
+      return { valid: false, error: `Please enter an integer k between 0 and ${n}.` };
+    }
+    const num = Number(trimmed);
+    if (!Number.isInteger(num) || num < 0 || num > n) {
+      return { valid: false, error: `k must be an integer with 0 ≤ k ≤ ${n}.` };
+    }
+    return { valid: true, value: num };
+  }
+
   function syncInputs() {
     displayN.textContent = state.n;
     displayP.textContent = state.p.toFixed(2);
@@ -157,7 +174,10 @@
     kInput.max = state.n;
     state.k = clamp(state.k, 0, state.n);
     kSlider.value = state.k;
-    kInput.value = state.k;
+    if (document.activeElement !== kInput) {
+      kInput.value = state.k;
+    }
+    setFieldError(kInput, kError, "");
   }
 
   function formatStat(value) {
@@ -198,6 +218,14 @@
     probEq.textContent = pmf[k].toFixed(4);
     probLe.textContent = Math.min(pLe, 1).toFixed(4);
     probGe.textContent = Math.min(pGe, 1).toFixed(4);
+
+    pmfKLabel.textContent = k;
+    pmfResultVal.textContent = pmf[k].toFixed(6);
+    pmfSubstituted.textContent = `P(X = ${k}) = C(${n}, ${k}) · (${p.toFixed(2)})^${k} · (${(1 - p).toFixed(2)})^${n - k}`;
+    const successWord = k === 1 ? "success" : "successes";
+    const trialWord = n === 1 ? "trial" : "trials";
+    pmfMeaning.textContent = `This is the probability of getting exactly ${k} ${successWord} in ${n} independent ${trialWord} when each trial has a ${p.toFixed(2)} probability of success.`;
+
     chartHoverInfo.textContent = `k = ${k}, P(X = ${k}) = ${pmf[k].toFixed(6)}`;
 
     renderChart(pmf, n, k);
@@ -409,14 +437,28 @@
   });
 
   kSlider.addEventListener("input", () => {
-    state.k = clamp(parseInt(kSlider.value, 10) || 0, 0, state.n);
+    const result = validateK(kSlider.value, state.n);
+    if (result.valid) {
+      state.k = result.value;
+      renderBinomial();
+    }
+  });
+
+  kInput.addEventListener("input", () => {
+    const result = validateK(kInput.value, state.n);
+    if (!result.valid) {
+      setFieldError(kInput, kError, result.error);
+      return;
+    }
+    state.k = result.value;
     renderBinomial();
   });
 
-  kInput.addEventListener("change", () => {
-    const parsed = parseInt(kInput.value, 10);
-    state.k = Number.isNaN(parsed) ? 0 : clamp(parsed, 0, state.n);
-    renderBinomial();
+  kInput.addEventListener("blur", () => {
+    const result = validateK(kInput.value, state.n);
+    if (!result.valid) {
+      syncInputs();
+    }
   });
 
   // --- Initialize ---
